@@ -1,0 +1,4 @@
+class Credit < WalletTransaction
+  validates :source_wallet, absence: true
+  validates :target_wallet, presence: true
+end

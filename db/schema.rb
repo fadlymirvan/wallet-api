@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_140418) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_142037) do
   create_table "stocks", force: :cascade do |t|
     t.string "symbol", null: false
     t.string "name", null: false
@@ -28,6 +28,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140418) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  create_table "wallet_transactions", force: :cascade do |t|
+    t.string "type", null: false
+    t.integer "source_wallet_id"
+    t.integer "target_wallet_id"
+    t.decimal "amount", precision: 15, scale: 2, null: false
+    t.string "description"
+    t.string "idempotency_key"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["idempotency_key"], name: "index_wallet_transactions_on_idempotency_key", unique: true
+    t.index ["source_wallet_id"], name: "index_wallet_transactions_on_source_wallet_id"
+    t.index ["target_wallet_id"], name: "index_wallet_transactions_on_target_wallet_id"
+    t.check_constraint "amount > 0", name: "wallet_transactions_amount_positive"
+  end
+
   create_table "wallets", force: :cascade do |t|
     t.string "owner_type", null: false
     t.integer "owner_id", null: false
@@ -35,4 +50,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140418) do
     t.datetime "updated_at", null: false
     t.index ["owner_type", "owner_id"], name: "index_wallets_on_owner", unique: true
   end
+
+  add_foreign_key "wallet_transactions", "wallets", column: "source_wallet_id"
+  add_foreign_key "wallet_transactions", "wallets", column: "target_wallet_id"
 end
