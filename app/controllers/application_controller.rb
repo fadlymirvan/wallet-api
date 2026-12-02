@@ -1,7 +1,7 @@
 class ApplicationController < ActionController::API
   before_action :authenticate_user!
 
-  rescue_from ActionController::RecordNotFound do |e|
+  rescue_from ActiveRecord::RecordNotFound do |e|
     render json: { error: e.message }, status: :not_found
   end
 

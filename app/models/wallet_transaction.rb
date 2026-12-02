@@ -1,12 +1,17 @@
 class WalletTransaction < ApplicationRecord
-  VALID_TYPES = %w[Credit Debit Transfer].freeze
+  module Types
+    CREDIT   = "Credit"
+    DEBIT    = "Debit"
+    TRANSFER = "Transfer"
+    ALL      = [ CREDIT, DEBIT, TRANSFER ].freeze
+  end
 
   belongs_to :source_wallet, class_name: 'Wallet', optional: true
   belongs_to :target_wallet, class_name: 'Wallet', optional: true
 
   normalizes :idempotency_key, with: ->(key) { key.strip.presence }
 
-  validates :type, presence: true, inclusion: { in: VALID_TYPES }
+  validates :type, presence: true, inclusion: { in: Types::ALL }
   validates :amount, presence: true, numericality: { greater_than: 0 }
   validates :idempotency_key, uniqueness: true, allow_nil: true
 

@@ -1,4 +1,9 @@
 class Wallet < ApplicationRecord
+  module OwnerTypes
+    USER  = "User"
+    STOCK = "Stock"
+  end
+
   belongs_to :owner, polymorphic: true
 
   has_many :incoming_transactions, class_name: "WalletTransaction", foreign_key: :target_wallet_id, dependent: :restrict_with_exception
@@ -16,4 +21,11 @@ class Wallet < ApplicationRecord
                      .order(created_at: :desc, id: :desc)
   end
 
+  def user_wallet?
+    owner_type == OwnerTypes::USER
+  end
+
+  def owned_by?(entity)
+    owner_type == entity.class.name && owner_id == entity.id
+  end
 end
