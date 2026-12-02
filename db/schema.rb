@@ -10,7 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_142037) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_152037) do
+  create_table "sessions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "token", null: false
+    t.datetime "expires_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["token"], name: "index_sessions_on_token", unique: true
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
   create_table "stocks", force: :cascade do |t|
     t.string "symbol", null: false
     t.string "name", null: false
@@ -51,6 +61,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_142037) do
     t.index ["owner_type", "owner_id"], name: "index_wallets_on_owner", unique: true
   end
 
+  add_foreign_key "sessions", "users"
   add_foreign_key "wallet_transactions", "wallets", column: "source_wallet_id"
   add_foreign_key "wallet_transactions", "wallets", column: "target_wallet_id"
 end

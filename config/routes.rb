@@ -7,4 +7,6 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  post "register", to: "registrations#create"
+  resource :session, only: %i[show create destroy]
 end
