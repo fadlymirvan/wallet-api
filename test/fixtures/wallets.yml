@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+user_one:
+  owner: one (User)
+
+user_two:
+  owner: two (User)
+
+stock_one:
+  owner: one (Stock)
+
+stock_two:
+  owner: two (Stock)
