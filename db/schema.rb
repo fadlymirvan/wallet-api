@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_152037) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_024255) do
   create_table "sessions", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "token", null: false
@@ -19,6 +19,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_152037) do
     t.datetime "updated_at", null: false
     t.index ["token"], name: "index_sessions_on_token", unique: true
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "stock_holdings", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "stock_id", null: false
+    t.decimal "quantity", precision: 15, scale: 4, default: "0.0", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["stock_id"], name: "index_stock_holdings_on_stock_id"
+    t.index ["user_id", "stock_id"], name: "index_stock_holdings_on_user_id_and_stock_id", unique: true
+    t.index ["user_id"], name: "index_stock_holdings_on_user_id"
+    t.check_constraint "quantity >= 0", name: "stock_holdings_quantity_non_negative"
   end
 
   create_table "stocks", force: :cascade do |t|
@@ -62,6 +74,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_152037) do
   end
 
   add_foreign_key "sessions", "users"
+  add_foreign_key "stock_holdings", "stocks"
+  add_foreign_key "stock_holdings", "users"
   add_foreign_key "wallet_transactions", "wallets", column: "source_wallet_id"
   add_foreign_key "wallet_transactions", "wallets", column: "target_wallet_id"
 end

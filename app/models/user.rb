@@ -4,6 +4,7 @@ class User < ApplicationRecord
   has_secure_password
 
   has_many :sessions, dependent: :destroy
+  has_many :stock_holdings, dependent: :destroy
 
   normalizes :email, with: -> (email) { email.strip.downcase }
 

@@ -18,6 +18,16 @@ require "rails/test_unit/railtie"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
+# Load local .env file in development/test without requiring an external gem
+env_file = File.expand_path("../.env", __dir__)
+if File.exist?(env_file) && %w[development test].include?(ENV.fetch("RAILS_ENV", "development"))
+  File.readlines(env_file, chomp: true).each do |line|
+    next if line.strip.empty? || line.lstrip.start_with?("#")
+    key, value = line.split("=", 2)
+    ENV[key.strip] ||= value.to_s.strip if key
+  end
+end
+
 module WalletApi
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.

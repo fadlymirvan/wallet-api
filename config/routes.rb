@@ -8,11 +8,21 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   post "register", to: "registrations#create"
-  post "transactions/credit",   to: "wallet_transactions#credit"
-  post "transactions/debit",    to: "wallet_transactions#debit"
-  post "transactions/transfer", to: "wallet_transactions#transfer"
+  post "login", to: "sessions#create"
+  get "me", to: "sessions#show"
+  delete "logout", to: "sessions#destroy"
 
-  resource :session, only: %i[show create destroy]
+  post "transactions/credit", to: "wallet_transactions#credit"
+  post "transactions/debit", to: "wallet_transactions#debit"
+  post "transactions/transfer", to: "wallet_transactions#transfer"
+  get "stocks", to: "stocks#index"
+  get "stocks/price", to: "stocks#price"
+  get "stocks/prices", to: "stocks#prices"
+  get "stocks/price_all", to: "stocks#price_all"
+  get "stocks/holdings", to: "stocks#holdings"
+  post "stocks/:symbol/buy", to: "stocks#buy", constraints: { symbol: /[^\/]+/ }
+  post "stocks/:symbol/sell", to: "stocks#sell", constraints: { symbol: /[^\/]+/ }
+
   resources :wallets, only: %i[index show] do
     resources :transactions, only: %i[index], controller: "wallet_transactions"
   end

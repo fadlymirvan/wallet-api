@@ -22,9 +22,9 @@ Ledger.deposit(wallet: alice.wallet, amount: 10_000, description: "Seed balance"
 Ledger.deposit(wallet: bob.wallet, amount: 5_000, description: "Seed balance", idempotency_key: "seed-bob-initial")
 
 [
-  { symbol: "RELIANCE", name: "Reliance Industries" },
-  { symbol: "TCS", name: "Tata Consultancy Services" },
-  { symbol: "INFY", name: "Infosys" }
+  { symbol: "AAPL", name: "Apple Inc." },
+  { symbol: "MSFT", name: "Microsoft Corporation" },
+  { symbol: "GOOGL", name: "Alphabet Inc." }
 ].each do |attrs|
   stock = Stock.find_or_create_by!(symbol: attrs[:symbol]) { |s| s.name = attrs[:name] }
   Ledger.deposit(
